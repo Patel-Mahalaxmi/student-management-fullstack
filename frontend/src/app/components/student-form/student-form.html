@@ -1,0 +1,97 @@
+<section class="form-card">
+  <h1>{{ isEditMode ? 'Edit Student' : 'Add New Student' }}</h1>
+
+  @if (isLoading()) {
+    <p>Loading student data...</p>
+  } @else {
+    @if (errorMessage()) {
+      <div class="error-banner" role="alert">{{ errorMessage() }}</div>
+    }
+
+    <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="studentName">Full Name *</label>
+          <input id="studentName" type="text" formControlName="studentName" placeholder="e.g. Divya Meesala">
+          @if (hasError('studentName')) {
+            <small class="error-text">Full name is required (at least 2 characters).</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input id="email" type="email" formControlName="email" placeholder="e.g. divya@example.com">
+          @if (hasError('email')) {
+            <small class="error-text">Please enter a valid email address.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number (10 digits) *</label>
+          <input id="phoneNumber" type="text" formControlName="phoneNumber" placeholder="9876543210" maxlength="10">
+          @if (hasError('phoneNumber')) {
+            <small class="error-text">Phone number must be exactly 10 digits.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="course">Course *</label>
+          <select id="course" formControlName="course">
+            <option value="">Select Course</option>
+            @for (c of courses; track c) {
+              <option [value]="c">{{ c }}</option>
+            }
+          </select>
+          @if (hasError('course')) {
+            <small class="error-text">Please select a course.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="department">Department *</label>
+          <select id="department" formControlName="department">
+            <option value="">Select Department</option>
+            @for (d of departments; track d) {
+              <option [value]="d">{{ d }}</option>
+            }
+          </select>
+          @if (hasError('department')) {
+            <small class="error-text">Please select a department.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="yearOfStudy">Year of Study (1-6) *</label>
+          <input id="yearOfStudy" type="number" formControlName="yearOfStudy" min="1" max="6">
+          @if (hasError('yearOfStudy')) {
+            <small class="error-text">Year of study must be between 1 and 6.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Gender *</label>
+          <select id="gender" formControlName="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status *</label>
+          <select id="status" formControlName="status">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button type="submit" class="btn-submit" [disabled]="isSubmitting()">
+          {{ isSubmitting() ? 'Saving...' : (isEditMode ? 'Update Student' : 'Save Student') }}
+        </button>
+        <button type="button" class="btn-cancel" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  }
+</section>

@@ -1,0 +1,126 @@
+<section class="list-card">
+  <div class="header-row">
+    <div>
+      <h1>Students</h1>
+      <p class="subtitle">
+        Showing {{ filteredStudents().length }} of {{ students().length }} student(s)
+      </p>
+    </div>
+    <a routerLink="/students/add" class="btn-primary">+ Add Student</a>
+  </div>
+
+  <div class="filters-row">
+    <input
+      type="text"
+      placeholder="Search by name, email, or ID..."
+      [ngModel]="searchTerm()"
+      (ngModelChange)="searchTerm.set($event); onFilterChange()"
+      aria-label="Search students"
+    >
+
+    <select
+      [ngModel]="selectedCourse()"
+      (ngModelChange)="selectedCourse.set($event); onFilterChange()"
+      aria-label="Filter by course">
+      <option value="">All Courses</option>
+      @for (course of availableCourses(); track course) {
+        <option [value]="course">{{ course }}</option>
+      }
+    </select>
+
+    <select
+      [ngModel]="selectedStatus()"
+      (ngModelChange)="selectedStatus.set($event); onFilterChange()"
+      aria-label="Filter by status">
+      <option value="">All Statuses</option>
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+
+    @if (searchTerm() || selectedCourse() || selectedStatus()) {
+      <button type="button" class="btn-clear" (click)="clearFilters()">Clear</button>
+    }
+  </div>
+
+  @if (isLoading()) {
+    <div class="state-box">Loading students from server...</div>
+  } @else if (errorMessage()) {
+    <div class="error-box" role="alert">
+      <p>{{ errorMessage() }}</p>
+      <button type="button" class="btn-primary" (click)="loadStudents()">Retry</button>
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Course</th>
+            <th>Department</th>
+            <th>Year</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of paginatedStudents(); track student.studentId) {
+            <tr>
+              <td data-label="ID">#{{ student.studentId }}</td>
+              <td data-label="Full Name">{{ student.studentName }}</td>
+              <td data-label="Email">{{ student.email }}</td>
+              <td data-label="Phone">{{ student.phoneNumber }}</td>
+              <td data-label="Course">{{ student.course }}</td>
+              <td data-label="Department">{{ student.department }}</td>
+              <td data-label="Year">{{ student.yearOfStudy }}</td>
+              <td data-label="Status">
+                <span
+                  class="status-badge"
+                  [class.badge-active]="student.status === 'Active'"
+                  [class.badge-inactive]="student.status !== 'Active'">
+                  {{ student.status }}
+                </span>
+              </td>
+              <td data-label="Actions" class="actions-cell">
+                <a [routerLink]="['/students', student.studentId]" class="btn-view">View</a>
+                <a [routerLink]="['/students/edit', student.studentId]" class="btn-edit">Edit</a>
+                <button
+                  type="button"
+                  class="btn-delete"
+                  (click)="deleteStudent(student)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="9" class="empty-state">
+                No students match your criteria.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (filteredStudents().length > pageSize) {
+      <div class="pagination">
+        <button
+          type="button"
+          [disabled]="currentPage() === 1"
+          (click)="goToPage(currentPage() - 1)">
+          Previous
+        </button>
+        <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
+        <button
+          type="button"
+          [disabled]="currentPage() === totalPages()"
+          (click)="goToPage(currentPage() + 1)">
+          Next
+        </button>
+      </div>
+    }
+  }
+</section>

@@ -1,0 +1,49 @@
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a routerLink="/" class="brand">
+        <span class="brand-badge">SMS</span>
+        <span>Student Management</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }">
+          Dashboard
+        </a>
+        <a
+          routerLink="/students"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }">
+          Students
+        </a>
+        <a routerLink="/students/add" routerLinkActive="active" class="nav-cta">
+          + Add Student
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    @if (notification(); as currentToast) {
+      <div
+        class="toast-alert"
+        [class.toast-success]="currentToast.type === 'success'"
+        [class.toast-error]="currentToast.type === 'error'"
+        role="alert">
+        <span>{{ currentToast.text }}</span>
+        <button
+          type="button"
+          class="toast-close"
+          (click)="dismissNotification()"
+          aria-label="Dismiss notification">
+          &times;
+        </button>
+      </div>
+    }
+
+    <router-outlet></router-outlet>
+  </main>
+</div>

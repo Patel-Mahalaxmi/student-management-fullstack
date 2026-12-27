@@ -1,0 +1,55 @@
+<section class="details-card">
+  @if (isLoading()) {
+    <p>Loading student details...</p>
+  } @else if (errorMessage()) {
+    <div class="error-box" role="alert">
+      <p>{{ errorMessage() }}</p>
+      <button type="button" class="btn-secondary" (click)="goBack()">Back to Student List</button>
+    </div>
+  } @else if (student(); as currentStudent) {
+    <div class="details-header">
+      <div>
+        <h1>{{ currentStudent.studentName }}</h1>
+        <p class="student-id">Student ID: #{{ currentStudent.studentId }}</p>
+      </div>
+      <span
+        class="status-badge"
+        [class.badge-active]="currentStudent.status === 'Active'"
+        [class.badge-inactive]="currentStudent.status !== 'Active'">
+        {{ currentStudent.status }}
+      </span>
+    </div>
+
+    <div class="details-grid">
+      <div class="detail-item">
+        <span class="label">Email</span>
+        <span class="value">{{ currentStudent.email }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">Phone Number</span>
+        <span class="value">{{ currentStudent.phoneNumber }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">Course</span>
+        <span class="value">{{ currentStudent.course }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">Department</span>
+        <span class="value">{{ currentStudent.department }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">Year of Study</span>
+        <span class="value">Year {{ currentStudent.yearOfStudy }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">Gender</span>
+        <span class="value">{{ currentStudent.gender }}</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a [routerLink]="['/students/edit', currentStudent.studentId]" class="btn-primary">Edit Student</a>
+      <button type="button" class="btn-secondary" (click)="goBack()">Back to Student List</button>
+    </div>
+  }
+</section>
